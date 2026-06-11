@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>缺陷图谱手册</title>
+<style>
+:root{--sw:220px;--p:#1e4a76;--pl:#e8f0fe;--bg:#f0f4f8;--cb:#fff;--t:#1e293b;--ts:#64748b;--tm:#94a3b8;--b:#e2e8f0;--d:#dc2626;--s:#16a34a;--i:#3b82f6;--r:16px;--sh:0 2px 8px rgba(0,0,0,.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--t);display:flex;min-height:100vh}
+.sidebar{width:var(--sw);background:linear-gradient(180deg,#0f2847,#1a3d5f 40%,#1e4a76);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;transition:transform .3s;overflow-y:auto;box-shadow:2px 0 16px rgba(0,0,0,.1)}
+.sb-brand{padding:16px 14px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.1)}
+.sb-brand h2{font-size:1rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+.sb-brand .bi{font-size:1.2rem;color:#60a5fa}
+.sb-brand .is{font-size:.62rem;color:rgba(255,255,255,.4);margin-top:4px;margin-left:28px}
+.lang-sw{padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;gap:6px}
+.lang-btn{flex:1;padding:5px 0;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.55);font-size:.68rem;cursor:pointer;font-weight:500;transition:.15s;text-align:center}
+.lang-btn:hover{color:#fff;border-color:rgba(255,255,255,.4)}.lang-btn.active{background:rgba(255,255,255,.18);color:#fff;font-weight:600}
+.sidebar-nav{flex:1;padding:8px;display:flex;flex-direction:column;gap:1px;overflow-y:auto}
+.ngl{font-size:.56rem;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.28);padding:12px 12px 5px;font-weight:700}
+.ni{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:500;color:rgba(255,255,255,.65);transition:.15s;border:none;background:none;width:100%;text-align:left}
+.ni:hover{background:rgba(255,255,255,.06);color:#fff}.ni.ac{background:rgba(255,255,255,.13);color:#fff;font-weight:600}
+.ni i{width:16px;text-align:center;font-size:.78rem}.ni .bd{margin-left:auto;font-size:.58rem;background:rgba(255,255,255,.12);color:rgba(255,255,255,.7);padding:1px 7px;border-radius:8px;font-weight:600;min-width:20px;text-align:center}
+.np{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:500;color:rgba(255,255,255,.65);transition:.15s;border:none;background:none;width:100%;text-align:left}
+.np:hover{background:rgba(255,255,255,.06);color:#fff}.np .ar{font-size:.6rem;margin-left:auto;transition:transform .2s;color:rgba(255,255,255,.4)}.np.op .ar{transform:rotate(90deg)}
+.np .bd2{margin-left:4px;font-size:.56rem;background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);padding:1px 6px;border-radius:7px;font-weight:600}
+.psn{overflow:hidden;max-height:0;transition:max-height .25s;display:flex;flex-direction:column}.psn.op{max-height:2000px}
+.sp{display:flex;align-items:center;gap:6px;padding:8px 12px 8px 36px;border-radius:8px;cursor:pointer;font-size:.73rem;font-weight:400;color:rgba(255,255,255,.5);transition:.15s;border:none;background:none;width:100%;text-align:left}
+.sp:hover{background:rgba(255,255,255,.05);color:rgba(255,255,255,.8)}.sp .ar2{font-size:.5rem;margin-left:auto;transition:transform .2s;color:rgba(255,255,255,.35)}.sp.op .ar2{transform:rotate(90deg)}
+.sp .bd{margin-left:4px;font-size:.52rem;background:rgba(255,255,255,.08);color:rgba(255,255,255,.55);padding:1px 6px;border-radius:7px;font-weight:600}
+.tn{overflow:hidden;max-height:0;transition:max-height .25s;display:flex;flex-direction:column}.tn.op{max-height:600px}
+.ti{display:flex;align-items:center;gap:6px;padding:5px 12px 5px 52px;border-radius:6px;cursor:pointer;font-size:.69rem;font-weight:400;color:rgba(255,255,255,.4);transition:.15s;border:none;background:none;width:100%;text-align:left}
+.ti:hover{background:rgba(255,255,255,.04);color:rgba(255,255,255,.7)}.ti .bd{margin-left:auto;font-size:.48rem;background:rgba(255,255,255,.06);color:rgba(255,255,255,.55);padding:1px 5px;border-radius:6px;font-weight:600}
+.sf{padding:10px;border-top:1px solid rgba(255,255,255,.05);font-size:.6rem;color:rgba(255,255,255,.2);text-align:center}
+.main{margin-left:var(--sw);flex:1;padding:24px 24px 40px;max-width:1060px;width:100%}
+.sr{display:flex;align-items:center;gap:10px;background:var(--cb);border:1px solid var(--b);border-radius:40px;padding:9px 18px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.06);transition:border-color .2s}
+.sr:focus-within{border-color:var(--i);box-shadow:0 0 0 3px rgba(59,130,246,.1)}
+.sr input{flex:1;border:none;outline:none;font-size:.9rem;background:transparent;padding:8px 0;color:var(--t)}.sr input::placeholder{color:var(--tm)}.sr i{color:var(--tm)}
+.scb{background:none;border:none;cursor:pointer;color:var(--tm);font-size:.85rem;padding:4px;display:none;border-radius:50%;width:22px;height:22px;align-items:center;justify-content:center}.scb.v{display:flex}.scb:hover{background:#f1f5f9;color:var(--ts)}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;flex-wrap:wrap;gap:10px}.ph h1{font-size:1.4rem;font-weight:700;color:#0f172a}.pha{display:flex;gap:8px;flex-wrap:wrap}
+.bc{font-size:.74rem;color:var(--ts);margin-bottom:18px}.bc span{color:var(--p);font-weight:500}.bc .sbd{display:inline-block;background:var(--pl);color:var(--p);font-size:.66rem;padding:1px 8px;border-radius:8px;margin-left:6px;font-weight:500}
+.ba{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:24px;font-size:.8rem;font-weight:500;cursor:pointer;border:none;background:var(--p);color:#fff;transition:.15s;white-space:nowrap}.ba:hover{background:#163d5e}
+.be{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:24px;font-size:.8rem;font-weight:500;cursor:pointer;border:1px solid var(--p);background:#fff;color:var(--p);transition:.15s;white-space:nowrap}.be:hover{background:var(--pl)}
+.ct{font-size:1rem;font-weight:600;padding-left:10px;border-left:4px solid var(--i);margin:20px 0 12px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}.ct .cnt{font-size:.72rem;color:var(--tm);font-weight:400}.ct .cv{font-size:.65rem;color:var(--tm);transition:transform .15s;margin-left:auto}
+.dl{display:flex;flex-direction:column;gap:14px}
+.dc{background:var(--cb);border-radius:var(--r);padding:16px 20px;box-shadow:var(--sh);border:1px solid var(--b)}
+.dch{display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.dt{background:#1e40af;color:#fff;font-size:1.1rem;font-weight:700;padding:5px 14px;border-radius:8px;font-family:'SimSun','宋体',serif;letter-spacing:2px;box-shadow:0 2px 6px rgba(30,64,175,.3);min-width:56px;text-align:center}
+.dn{font-size:1.05rem;font-weight:700;color:#0f172a;flex:1}
+.dtt{font-size:.64rem;padding:3px 12px;border-radius:12px;font-weight:500;background:#fef3c7;color:#92400e}
+.dd{font-size:.78rem;color:var(--ts);margin-bottom:8px;line-height:1.5}
+.dca{display:flex;gap:4px}
+.bca{background:none;border:none;cursor:pointer;color:var(--tm);font-size:.76rem;padding:4px 6px;transition:.15s;border-radius:6px}.bca:hover{color:var(--p);background:var(--pl)}.bca.dn:hover{color:var(--d);background:#fef2f2}
+.svr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:8px 0}@media(max-width:720px){.svr{grid-template-columns:1fr}}
+.svb{border-radius:12px;border:1px solid var(--b);overflow:hidden}.svb.mi{border-left:4px solid #22c55e}.svb.mo{border-left:4px solid #f59e0b}.svb.se{border-left:4px solid #ef4444}
+.svbh{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;cursor:pointer;font-size:.7rem;font-weight:600;user-select:none}.svb.mi .svbh{background:#f0fdf4}.svb.mo .svbh{background:#fffbeb}.svb.se .svbh{background:#fef2f2}
+.svbh .cv2{font-size:.6rem;transition:transform .15s;color:var(--tm)}
+.svbb{padding:8px 10px;display:block}.svbb.co{display:none}
+.pg{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;justify-content:center}
+.pi{position:relative;width:4cm;height:4cm;background:#f8fafc;border-radius:8px;border:1px solid var(--b);overflow:hidden;cursor:pointer;flex-shrink:0}.pi img{width:100%;height:100%;object-fit:cover;display:block}
+.pd{position:absolute;top:3px;right:3px;background:rgba(0,0,0,.55);color:#fff;border:none;width:20px;height:20px;border-radius:50%;font-size:.6rem;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s}.pi:hover .pd{opacity:1}
+.pe{width:100%;text-align:center;padding:12px;color:var(--tm);font-size:.7rem}
+.ur{display:flex;align-items:center;gap:6px;padding:0 10px 8px}
+.bu{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:20px;font-size:.68rem;font-weight:500;cursor:pointer;border:1px dashed var(--b);background:#f8fafc;color:var(--ts);transition:.15s}.bu:hover{background:var(--pl);border-color:var(--p);color:var(--p)}
+.tc{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.to{background:var(--s);color:#fff;padding:10px 18px;border-radius:12px;font-size:.78rem;font-weight:500;box-shadow:0 6px 16px rgba(0,0,0,.15);animation:sI .3s ease,fO .3s ease 2.5s forwards;display:flex;align-items:center;gap:6px}.to.er{background:var(--d)}@keyframes sI{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}@keyframes fO{to{opacity:0;transform:translateY(-10px)}}
+.lbx{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.92);z-index:9998;justify-content:center;align-items:center}.lbx img{max-width:92%;max-height:88%;border-radius:14px}.lbxc{position:absolute;top:20px;right:30px;color:#fff;font-size:1.8rem;cursor:pointer;background:none;border:none}.lbxd{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:var(--d);color:#fff;border:none;padding:10px 24px;border-radius:30px;font-size:.85rem;cursor:pointer;font-weight:500}
+.mo{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.45);z-index:9997;justify-content:center;align-items:center}.mo.op{display:flex}
+.mb{background:var(--cb);border-radius:20px;padding:24px;width:92%;max-width:540px;box-shadow:0 20px 40px rgba(0,0,0,.15);max-height:90vh;overflow-y:auto}
+.mb h3{font-size:1.1rem;margin-bottom:18px;color:var(--t);display:flex;align-items:center;gap:8px}
+.mb label{display:block;font-size:.7rem;font-weight:600;color:var(--ts);margin-bottom:3px;margin-top:12px}
+.mb input,.mb select,.mb textarea{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--b);font-size:.85rem;font-family:inherit;background:#f8fafc;color:var(--t);outline:none;transition:border-color .15s}
+.mb input:focus,.mb select:focus,.mb textarea:focus{border-color:var(--i)}.mb textarea{resize:vertical;min-height:52px}
+.ma{display:flex;gap:10px;margin-top:20px;justify-content:flex-end}
+.bc2{padding:10px 20px;border-radius:24px;border:1px solid var(--b);background:#fff;font-size:.8rem;cursor:pointer;color:var(--t)}
+.bcf{padding:10px 20px;border-radius:24px;border:none;background:var(--p);color:#fff;font-size:.8rem;font-weight:500;cursor:pointer}
+.me{color:var(--d);font-size:.7rem;margin-top:6px;display:none}
+.th{font-size:.65rem;color:var(--s);margin-top:4px;display:flex;align-items:center;gap:4px}
+.hh{background:linear-gradient(135deg,#0f2847,#1a3d5f 40%,#1e4a76 70%,#256395);border-radius:20px;padding:34px 30px;margin-bottom:22px;color:#fff;position:relative;overflow:hidden}
+.hh h1{font-size:1.6rem;font-weight:700;margin-bottom:4px;position:relative;z-index:1}
+.hhd{display:inline-block;background:rgba(255,255,255,.12);padding:5px 14px;border-radius:20px;font-size:.74rem;margin-top:12px;position:relative;z-index:1}
+.hqm{position:absolute;right:24px;top:0;bottom:0;display:flex;align-items:center;font-size:6.5rem;font-weight:900;color:rgba(255,255,255,.12);letter-spacing:12px;user-select:none;pointer-events:none;z-index:0}
+.hs{display:flex;gap:22px;margin-top:18px;flex-wrap:wrap;position:relative;z-index:1}.hst{text-align:center}.hst .n{font-size:1.9rem;font-weight:700}.hst .l{font-size:.68rem;opacity:.6;margin-top:2px}
+.qg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:22px}
+.qe{background:var(--cb);border-radius:var(--r);padding:18px 14px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid var(--b);cursor:pointer;transition:.2s;text-align:center}.qe:hover{transform:translateY(-2px);box-shadow:var(--sh);border-color:var(--i)}.qe .qi{font-size:1.6rem;margin-bottom:8px}.qe .qt{font-size:.85rem;font-weight:600;color:var(--t);margin-bottom:2px}.qe .qs{font-size:.68rem;color:var(--tm)}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}@media(max-width:700px){.hg{grid-template-columns:1fr}}.hc{background:var(--cb);border-radius:var(--r);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid var(--b)}.hc h3{font-size:.9rem;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px;color:var(--t)}.hc h3 i{color:var(--i)}
+.aci{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--b);font-size:.74rem}.aci:last-child{border-bottom:none}.ad{width:7px;height:7px;border-radius:50%;flex-shrink:0}.ad.nw{background:var(--s)}.ad.in{background:var(--i)}.ad.wn{background:#f59e0b}.am{flex:1}.at{color:var(--tm);font-size:.66rem;white-space:nowrap}.bad{background:none;border:none;cursor:pointer;color:var(--tm);font-size:.66rem;padding:2px 4px;border-radius:4px;opacity:0;transition:.15s}.aci:hover .bad{opacity:1}.bad:hover{color:var(--d);background:#fef2f2}
+.cli{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--b);font-size:.74rem}.cli:last-child{border-bottom:none}.cli input[type=checkbox]{accent-color:var(--i);width:15px;height:15px;cursor:pointer;flex-shrink:0}.cli.done .clt{color:var(--tm);text-decoration:line-through}.clt{flex:1}.bcd{background:none;border:none;cursor:pointer;color:var(--tm);font-size:.66rem;padding:2px 4px;border-radius:4px;opacity:0;transition:.15s}.cli:hover .bcd{opacity:1}.bcd:hover{color:var(--d);background:#fef2f2}
+.ss{background:var(--cb);border-radius:var(--r);padding:18px 22px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid var(--b);margin-bottom:16px}.ss h3{font-size:.95rem;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px;color:var(--t)}.ssr{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--b);font-size:.82rem}.ssr:last-child{border-bottom:none}.ssl{color:var(--t)}.ssv{color:var(--ts);font-size:.76rem;text-align:right}
+.bsm{padding:5px 14px;border-radius:18px;font-size:.72rem;font-weight:500;cursor:pointer;border:1px solid var(--b);background:#fff;color:var(--t);transition:.15s}.bsm.danger{border-color:#fecaca;color:var(--d)}.bsm.danger:hover{background:#fef2f2}.bsm.primary{border-color:var(--p);color:var(--p)}.bsm.primary:hover{background:var(--pl)}
+.mmb{display:none;position:fixed;top:12px;left:12px;z-index:200;background:var(--p);border:none;color:#fff;width:38px;height:38px;border-radius:10px;font-size:1.1rem;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}.so{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);z-index:99}
+@media print{.sidebar,.mmb,.so,.lang-sw,.tc,.lbx,.mo,.ba,.be,.bca,.bu,.bcd,.bad,.sr,.bsm,.hg,.qg,.pha,.ur,.pd{display:none!important}.main{margin-left:0!important;padding:8mm!important;max-width:100%!important;width:100%!important}body{background:#fff!important}.dc{box-shadow:none!important;border:1px solid #ccc!important;break-inside:avoid;padding:10px 12px!important}.svr{gap:6px!important}.svbh{padding:4px 6px!important;font-size:.65rem!important}.svbb{padding:4px 6px!important}.pg{gap:4px!important;justify-content:center!important}.pi{width:3.8cm!important;height:3.8cm!important}}
+@media(max-width:720px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.so.open{display:block}.main{margin-left:0;padding:14px 10px 28px}.mmb{display:flex}.pi{width:3.2cm!important;height:3.2cm!important}.hs{gap:14px}.hst .n{font-size:1.4rem}.qg{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<button class="mmb" id="mmb" onclick="ts()"><i class="fas fa-bars"></i></button><div class="so" id="so" onclick="cs()"></div>
+<aside class="sidebar" id="s"><div class="sb-brand" id="bh"><h2><span class="bi"><i class="fas fa-microscope"></i></span><span data-i18n="brand">缺陷图谱手册</span></h2><div class="is" data-i18n="brand_sub">Panduan Atlas Cacat</div></div><div class="lang-sw"><button class="lang-btn active" data-lang="zh" onclick="swL('zh')">中文</button><button class="lang-btn" data-lang="id" onclick="swL('id')">Bahasa</button></div><nav class="sidebar-nav" id="sn"></nav><div class="sf" data-i18n="footer">质量管理部 · v4.0</div></aside>
+<main class="main" id="m"></main><div class="tc" id="tc"></div>
+<div class="lbx" id="lbx"><button class="lbxc" onclick="clb()">&times;</button><img id="lbi" src="" alt=""><button class="lbxd" id="lbxd2" onclick="dlb()"><i class="fas fa-trash"></i> <span data-i18n="del_photo">删除此照片</span></button></div>
+<div class="mo" id="mo"><div class="mb"><h3 id="moT"><i class="fas fa-plus-circle"></i> <span data-i18n="add_title">新增缺陷</span></h3><label data-i18n="add_process">所属工序</label><select id="mPr"></select><label data-i18n="add_type">缺陷类型</label><div style="display:flex;gap:8px"><select id="mTy" style="flex:1"></select><button class="bsm primary" onclick="pT()" style="white-space:nowrap"><i class="fas fa-plus"></i> <span data-i18n="add_new_type">新类型</span></button></div><label data-i18n="add_id">缺陷编号 (ID)</label><input id="mId" placeholder="例: D05" autocomplete="off"><label id="mNL">🇨🇳 <span data-i18n="add_name">缺陷名称</span></label><div style="display:flex;gap:6px"><input id="mNm" placeholder="例: 夹渣" oninput="aT('name')"><button class="bsm primary" onclick="tL('name')" style="white-space:nowrap;font-size:.65rem"><i class="fas fa-language"></i></button></div><div class="th" id="hN"></div><label id="mDL">🇨🇳 <span data-i18n="add_desc">缺陷描述</span></label><div style="display:flex;gap:6px"><textarea id="mDs" placeholder="描述缺陷特征、成因、影响..." oninput="aT('desc')"></textarea><button class="bsm primary" onclick="tL('desc')" style="white-space:nowrap;font-size:.65rem;align-self:flex-start;margin-top:8px"><i class="fas fa-language"></i></button></div><div class="th" id="hD"></div><div class="me" id="mEr"></div><div class="ma"><button class="bc2" onclick="cM()"><span data-i18n="cancel">取消</span></button><button class="bcf" id="mCf" onclick="sM()"><span data-i18n="confirm_add">确认新增</span></button></div></div></div>
+<script>
+// ===== I18N =====
+var I={zh:{brand:"缺陷图谱手册",brand_sub:"Panduan Atlas Cacat",nav_main:"导航",nav_home:"主页",nav_process:"工序分类",proc_炼钢:"炼钢",proc_热轧:"热轧",proc_退洗:"退洗",proc_冷轧:"冷轧",sub_板坯:"板坯",sub_方坯:"方坯",sub_圆坯:"圆坯",sub_GCNS热轧:"GCNS热轧",sub_GCDMR热轧:"GCDMR热轧",sub_IRNC冷轧:"IRNC冷轧",sub_YWI冷轧:"YWI冷轧",nav_tools:"工具",nav_settings:"系统设置",footer:"质量管理部 · v4.0",search_ph:"搜索缺陷ID、名称或描述...",add_defect_btn:"新增缺陷",add_title:"新增缺陷",edit_title:"编辑缺陷",add_process:"所属工序",add_type:"缺陷类型",add_new_type:"新类型",add_id:"缺陷编号 (ID)",add_name:"缺陷名称",add_desc:"缺陷描述",cancel:"取消",confirm_add:"确认新增",confirm_edit:"保存修改",del_photo:"删除此照片",export_pdf:"导出PDF",sev_mild:"轻微（L）",sev_moderate:"中等（M）",sev_severe:"严重（H）",no_photo:"暂无照片",upload_photo:"上传{0}照片",support_multi:"支持多选",type_surface:"表面缺陷",type_shape:"板型缺陷",type_internal:"内部缺陷",type_default:"其他",home_title:"缺陷图谱手册",home_dept:"质量管理部",stat_defects:"缺陷条目",stat_processes:"覆盖工序",stat_severity:"严重度等级",quick_unit:"个缺陷条目",checklist_title:"质量检查清单",add_checklist:"添加检查项",activity_title:"最近活动",no_activity:"暂无活动记录",no_match:"暂无缺陷，点击上方新增",try_keyword:"试试其他关键词",settings_title:"系统设置",settings_sub:"数据管理 · 存储 · 关于",data_overview:"数据概览",total_defects:"缺陷条目总数",total_photos:"上传照片总数",storage_usage:"存储空间占用",coverage:"工序覆盖",storage_loc:"数据存储位置",storage_loc_val:"浏览器本地存储",data_maintain:"数据维护",clear_photos:"清空所有照片",clear_photos_btn:"清空照片",clear_custom:"删除全部缺陷",clear_custom_btn:"删除全部",clear_activity:"清空活动与清单",clear_activity_btn:"清空记录",factory_reset:"全部重置",factory_reset_btn:"全部重置",about:"关于",app_name:"应用名称",indo_name:"印尼语名称",dept:"所属部门",version:"版本",tech:"技术栈",tech_val:"纯前端 HTML5 · localStorage",photo_uploaded:"{0} 张上传成功",defect_added:"缺陷 {0} 新增成功",defect_updated:"缺陷 {0} 修改成功",defect_deleted:"缺陷 {0} 已删除",photo_deleted:"照片已删除",all_photos_cleared:"所有照片已清空",all_defects_cleared:"所有缺陷已删除",activity_cleared:"记录已清空",factory_reset_done:"已恢复出厂状态",confirm_del_photo:"确定删除此照片？",confirm_del_defect:"确定删除缺陷 {0} 吗？",confirm_clear_photos:"确定清空所有照片？",confirm_clear_defects:"确定删除全部缺陷？",confirm_clear_activity:"确定清空？",confirm_factory_reset:"全部重置将清空所有数据。确定？",confirm_del_checklist:"删除此检查项？",confirm_del_activity:"删除此记录？",new_type_prompt:"输入新类型名称（中文 / 印尼语）:",new_checklist_prompt:"输入新的检查项：",validate_id:"请输入缺陷编号",validate_name:"请输入缺陷名称",validate_desc:"请输入缺陷描述",validate_type:"请选择缺陷类型",id_exists:"缺陷编号 {0} 已存在",translate_ok:"已自动翻译",activity_first:"缺陷图谱手册首次启动",activity_photo_add:"上传 {0} 张{1}照片至 {2}",activity_defect_add:"新增缺陷: {0}",activity_defect_edit:"编辑缺陷: {0}",activity_defect_del:"删除缺陷: {0}",activity_photo_del:"删除 {0} 的照片",activity_all_photos:"清空了所有照片",activity_all_defects:"重置了缺陷数据",activity_reset:"执行了出厂重置",activity_checklist_add:"新增检查项: {0}",activity_checklist_del:"删除检查项",activity_checklist_toggle_on:"完成: {0}",activity_checklist_toggle_off:"取消: {0}",activity_export:"导出PDF"},id:{brand:"Panduan Atlas Cacat",brand_sub:"Buku Panduan Cacat Baja",nav_main:"Navigasi",nav_home:"Beranda",nav_process:"Klasifikasi Proses",proc_炼钢:"Pembuatan Baja",proc_热轧:"Pengerolan Panas",proc_退洗:"Pencucian",proc_冷轧:"Pengerolan Dingin",sub_板坯:"Slab",sub_方坯:"Billet Persegi",sub_圆坯:"Billet Bulat",sub_GCNS热轧:"GCNS Pengerolan Panas",sub_GCDMR热轧:"GCDMR Pengerolan Panas",sub_IRNC冷轧:"IRNC Pengerolan Dingin",sub_YWI冷轧:"YWI Pengerolan Dingin",nav_tools:"Alat",nav_settings:"Pengaturan",footer:"Departemen QC · v4.0",search_ph:"Cari ID, nama, atau deskripsi...",add_defect_btn:"Tambah Cacat",add_title:"Tambah Cacat Baru",edit_title:"Edit Cacat",add_process:"Proses",add_type:"Jenis Cacat",add_new_type:"Jenis Baru",add_id:"ID Cacat",add_name:"Nama Cacat",add_desc:"Deskripsi Cacat",cancel:"Batal",confirm_add:"Konfirmasi",confirm_edit:"Simpan",del_photo:"Hapus Foto",export_pdf:"Ekspor PDF",sev_mild:"Ringan (L)",sev_moderate:"Sedang (M)",sev_severe:"Parah (H)",no_photo:"Belum ada foto",upload_photo:"Unggah {0}",support_multi:"Multi",type_surface:"Cacat Permukaan",type_shape:"Cacat Bentuk",type_internal:"Cacat Internal",type_default:"Lainnya",home_title:"Panduan Atlas Cacat",home_dept:"Departemen QC",stat_defects:"Item Cacat",stat_processes:"Proses",stat_severity:"Tingkat",quick_unit:" item cacat",checklist_title:"Daftar Periksa Mutu",add_checklist:"Tambah Item",activity_title:"Aktivitas Terbaru",no_activity:"Belum ada aktivitas",no_match:"Belum ada cacat, klik Tambah",try_keyword:"Coba kata kunci lain",settings_title:"Pengaturan Sistem",settings_sub:"Data · Penyimpanan · Tentang",data_overview:"Ringkasan Data",total_defects:"Total Item Cacat",total_photos:"Total Foto",storage_usage:"Pemakaian Penyimpanan",coverage:"Cakupan Proses",storage_loc:"Lokasi Penyimpanan",storage_loc_val:"localStorage Browser",data_maintain:"Pemeliharaan Data",clear_photos:"Hapus Semua Foto",clear_photos_btn:"Hapus Foto",clear_custom:"Hapus Semua Cacat",clear_custom_btn:"Hapus Semua",clear_activity:"Hapus Aktivitas",clear_activity_btn:"Hapus Catatan",factory_reset:"Reset Pabrik",factory_reset_btn:"Reset Pabrik",about:"Tentang",app_name:"Nama Aplikasi",indo_name:"Nama Indonesia",dept:"Departemen",version:"Versi",tech:"Teknologi",tech_val:"Frontend HTML5 · localStorage",photo_uploaded:"{0} foto berhasil",defect_added:"Cacat {0} berhasil ditambahkan",defect_updated:"Cacat {0} berhasil diubah",defect_deleted:"Cacat {0} telah dihapus",photo_deleted:"Foto telah dihapus",all_photos_cleared:"Semua foto dihapus",all_defects_cleared:"Semua cacat dihapus",activity_cleared:"Catatan dihapus",factory_reset_done:"Reset pabrik selesai",confirm_del_photo:"Hapus foto ini?",confirm_del_defect:"Hapus cacat {0}?",confirm_clear_photos:"Hapus semua foto?",confirm_clear_defects:"Hapus semua cacat?",confirm_clear_activity:"Hapus catatan?",confirm_factory_reset:"Reset semua data?",confirm_del_checklist:"Hapus item?",confirm_del_activity:"Hapus catatan?",new_type_prompt:"Masukkan jenis cacat baru:",new_checklist_prompt:"Masukkan item baru:",validate_id:"Masukkan ID cacat",validate_name:"Masukkan nama cacat",validate_desc:"Masukkan deskripsi",validate_type:"Pilih jenis cacat",id_exists:"ID cacat {0} sudah ada",translate_ok:"Diterjemahkan otomatis",activity_first:"Panduan Atlas Cacat pertama",activity_photo_add:"Unggah {0} foto {1} ke {2}",activity_defect_add:"Tambah cacat: {0}",activity_defect_edit:"Edit cacat: {0}",activity_defect_del:"Hapus cacat: {0}",activity_photo_del:"Hapus foto {0}",activity_all_photos:"Hapus semua foto",activity_all_defects:"Hapus semua cacat",activity_reset:"Reset pabrik",activity_checklist_add:"Tambah item: {0}",activity_checklist_del:"Hapus item",activity_checklist_toggle_on:"Selesai: {0}",activity_checklist_toggle_off:"Batal: {0}",activity_export:"Ekspor PDF"}};
+var L='zh';function t(k){var a=Array.prototype.slice.call(arguments,1);var v=(I[L]&&I[L][k])||(I.zh[k])||k;for(var i=0;i<a.length;i++)v=v.replace('{'+i+'}',a[i]);return v;}
+function dn(d){return(d&&d.name)?(d.name[L]||d.name.zh||''):'';}
+function dd(d){return(d&&d.desc)?(d.desc[L]||d.desc.zh||''):'';}
+function ttn(r){if(r==='表面缺陷')return t('type_surface');if(r==='板型缺陷')return t('type_shape');if(r==='内部缺陷')return t('type_internal');if(r&&r.includes('/')){var p=r.split('/');return L==='id'?(p[1]||p[0]).trim():(p[0]||r).trim();}return r||t('type_default');}
+function ai(root){if(!root)root=document;var els=root.querySelectorAll('[data-i18n]');for(var i=0;i<els.length;i++){var k=els[i].getAttribute('data-i18n');var v=t(k);if(v&&v!==k)els[i].textContent=v;}document.title=t('brand');}
+function swL(lang){L=lang;ls.setItem('dlv4',lang);var btns=document.querySelectorAll('.lang-btn');for(var i=0;i<btns.length;i++)btns[i].classList.toggle('active',btns[i].dataset.lang===lang);rS();rP();uB();ai(document);}
+function ts(){document.getElementById('s').classList.toggle('open');document.getElementById('so').classList.toggle('open');}
+function cs(){document.getElementById('s').classList.remove('open');document.getElementById('so').classList.remove('open');}
+
+// ===== 词典 =====
+var DZH={夹渣:"Inklusi Terak",镰刀弯:"Cacat Sabit",附着物:"Benda Asing Menempel",边部不良:"Tepi Rusak",氧化铁皮压入:"Kerak Oksida Tertekan",热轧浪形:"Gelombang Pengerolan Panas",酸洗不足:"Pencucian Asam Kurang",退洗翘曲:"Lengkungan Pencucian",炼钢黑带:"Pita Hitam Baja",边波:"Gelombang Tepi",划伤:"Goresan",油印:"Noda Minyak",裂纹:"Retak",气孔:"Porositas",凹陷:"Cekungan",夹杂:"Inklusi",黑斑:"Bercak Hitam",变形:"Deformasi",横向:"Melintang",纵向:"Memanjang",周期性:"Periodik",表面:"Permukaan",边缘:"Tepi",局部:"Lokal",严重:"Parah",影响:"Mempengaruhi",导致:"Menyebabkan",形成:"Membentuk",连铸:"Pengecoran Kontinu",板坯:"Slab",带钢:"Strip Baja",轧制:"Pengerolan",酸洗:"Pencucian Asam",平整度:"Kerataan",强度:"Kekuatan",附着力:"Daya Rekat",残留:"Tertinggal",压入:"Tertekan",焊合:"Pengelasan",鳞片:"Sisik",发白:"Memutih",发灰:"Keabu-abuan",发黑:"Menghitam",成品:"Produk Akhir",切边:"Pemotongan Tepi",可见:"Terlihat",可接受:"Dapat Diterima",报废:"Scrap",打磨:"Penggerindaan",修复:"Perbaikan",换卷:"Ganti Coil"};
+var DID={};var dk=Object.keys(DZH);for(var i=0;i<dk.length;i++)DID[DZH[dk[i]].toLowerCase()]=dk[i];
+function tZI(tx){if(!tx||!tx.trim())return'';var r=tx;var sk=Object.keys(DZH).sort(function(a,b){return b.length-a.length;});for(var i=0;i<sk.length;i++)r=r.split(sk[i]).join(DZH[sk[i]]);return r;}
+function tIZ(tx){if(!tx||!tx.trim())return'';var r=tx.toLowerCase();var sk=Object.keys(DID).sort(function(a,b){return b.length-a.length;});for(var i=0;i<sk.length;i++)r=r.split(sk[i]).join(DID[sk[i]]);return r;}
+
+// ===== 工序/严重度 =====
+var PT={炼钢:{ic:"fa-fire",co:"#f97316",su:["板坯","方坯","圆坯"]},热轧:{ic:"fa-temperature-high",co:"#ef4444",su:["GCNS热轧","GCDMR热轧"]},退洗:{ic:"fa-shower",co:"#06b6d4",su:["退洗"]},冷轧:{ic:"fa-snowflake",co:"#3b82f6",su:["IRNC冷轧","YWI冷轧"]}};
+var PO=["炼钢","热轧","退洗","冷轧"],AL=["板坯","方坯","圆坯","GCNS热轧","GCDMR热轧","退洗","IRNC冷轧","YWI冷轧"];
+var SV=[{k:"mild",ik:"sev_mild",ic:"fas fa-circle",co:"#22c55e"},{k:"moderate",ik:"sev_moderate",ic:"fas fa-circle-half-stroke",co:"#f59e0b"},{k:"severe",ik:"sev_severe",ic:"fas fa-circle-exclamation",co:"#ef4444"}];
+
+function seed(){var s={};
+s["板坯"]={tp:{"表面缺陷":[mk("D02","夹渣","Inklusi Terak","保护渣卷入铸坯表面形成不规则夹杂物。","Terak tersangkut di permukaan slab membentuk inklusi。"),mk("D07","纵向裂纹","Retak Memanjang","板坯表面沿长度方向的纵向裂纹。","Retak memanjang pada permukaan slab。"),mk("D14","气孔","Porositas","铸坯表面或皮下气孔暴露形成的孔洞。","Lubang porositas pada permukaan slab。"),mk("D19","结疤","Bekas Luka","铸坯表面形成的疤痕状缺陷。","Cacat berbentuk bekas luka pada permukaan slab。"),mk("D21","刮痕","Goresan Mekanis","机械设备造成的表面刮擦伤痕。","Goresan akibat peralatan mekanis。"),mk("D41","炼钢条状色差","Perbedaan Warna Strip","铸坯表面沿长度方向的条状颜色差异。","Perbedaan warna memanjang pada permukaan slab。")],"板型缺陷":[mk("F01","镰刀弯","Cacat Sabit","连铸板坯侧面产生形似镰刀的弯曲缺陷。","Cacat lengkung berbentuk sabit pada sisi samping slab。"),mk("F02","厚度楔形","Ketebalan Wedge","厚度存在差异呈楔形。","Perbedaan ketebalan berbentuk baji。"),mk("F05","宽面凸肚","Bulging Bidang Lebar","板坯宽面不平整向外突出。","Permukaan lebar slab menonjol keluar。"),mk("F08","菱形","Intan","板坯横截面呈菱形而非矩形。","Penampang slab berbentuk intan。"),mk("F15","翘头","Jongkok","板坯端部向上翘起变形。","Ujung slab terangkat ke atas。"),mk("F27","扭曲","Puntiran","板坯沿长度方向发生旋转变形。","Slab terpuntir sepanjang arah memanjang。")],"内部缺陷":[mk("I02","内部裂纹","Retak Internal","铸坯内部产生的裂纹缺陷。","Retak di bagian dalam slab。"),mk("I06","偏析","Segregasi","铸坯内部化学成分不均匀分布。","Distribusi komposisi kimia tidak merata。"),mk("I07","夹杂","Inklusi","铸坯内部非金属夹杂物。","Inklusi non-logam di bagian dalam slab。"),mk("I08","中心缩孔","Penyusutan Tengah","铸坯中心区域的收缩孔洞。","Rongga penyusutan di bagian tengah slab。")]},to:["表面缺陷","板型缺陷","内部缺陷"]};
+s["方坯"]={tp:{"表面缺陷":[mk("D03","方坯角裂","Retak Sudut Billet","方坯角部产生纵向或横向裂纹。","Retak di sudut billet persegi。")],"板型缺陷":[mk("F08","方坯菱形变形","Deformasi Intan","方坯横截面呈菱形而非正方形。","Penampang billet berbentuk intan。")]},to:["表面缺陷","板型缺陷"]};
+s["圆坯"]={tp:{"表面缺陷":[mk("D07","圆坯表面纵裂","Retak Memanjang Billet Bulat","圆坯表面沿轴向产生纵向裂纹。","Retak aksial pada permukaan billet bulat。")],"板型缺陷":[mk("F27","圆坯椭圆度超差","Ovalitas Berlebih","圆坯横截面椭圆度超出公差范围。","Ovalitas billet bulat melebihi toleransi。")]},to:["表面缺陷","板型缺陷"]};
+s["GCNS热轧"]={tp:{"表面缺陷":[mk("R23","附着物","Benda Asing Menempel","辊面受损粘连异物，轧制中压入带钢表面。","Benda asing menempel pada rol dan tertekan ke permukaan strip。")],"板型缺陷":[mk("R02","边部不良","Tepi Rusak","钢带边缘点状凹坑、折叠、拉丝发亮。","Tepi strip baja menunjukkan lubang dan lipatan。")]},to:["表面缺陷","板型缺陷"]};
+s["GCDMR热轧"]={tp:{"表面缺陷":[mk("R05","氧化铁皮压入","Kerak Oksida Tertekan","热轧中氧化铁皮压入带钢表面形成黑斑。","Kerak oksida besi tertekan ke permukaan strip。")],"板型缺陷":[mk("R06","热轧浪形","Gelombang Pengerolan Panas","带钢边部或中部周期性波浪形起伏。","Gelombang periodik di tepi atau tengah strip。")]},to:["表面缺陷","板型缺陷"]};
+s["退洗"]={tp:{"表面缺陷":[mk("H30","酸洗不足","Pencucian Asam Kurang","局部未洗净，表面残留氧化铁皮。","Pencucian asam tidak sempurna, kerak tertinggal。")],"板型缺陷":[mk("H38","退洗翘曲","Lengkungan Pencucian","退洗后带钢不规则翘曲变形。","Deformasi lengkung setelah pencucian。")]},to:["表面缺陷","板型缺陷"]};
+s["IRNC冷轧"]={tp:{"表面缺陷":[mk("S03","炼钢黑带","Pita Hitam Baja","长条形缺陷，严重时发黑伴鳞片，轻时发白发灰。","Pita memanjang, hitam saat parah, putih/abu saat ringan。")],"板型缺陷":[mk("C21","边波","Gelombang Tepi","冷轧带钢边部周期性波浪形起伏。","Gelombang periodik pada tepi strip dingin。")]},to:["表面缺陷","板型缺陷"]};
+s["YWI冷轧"]={tp:{"表面缺陷":[mk("C15","划伤","Goresan","轧辊或导板造成带钢表面纵向划伤。","Goresan memanjang akibat rol atau pemandu。")],"板型缺陷":[mk("C18","油印","Noda Minyak","轧制油残留板面形成不规则印记。","Residu minyak membentuk noda pada permukaan。")]},to:["表面缺陷","板型缺陷"]};
+return s;}
+function mk(id,nz,ni,dz,di){return{id:id,name:{zh:nz,id:ni},desc:{zh:dz,id:di}};}
+
+var DK="dsv4",PK="psv4",CK="csv4",AK="asv4",LK="dlv4",SK="ssv4",TK="tcv4",TK2="tcv4b";
+var ds={},ps={},cs={},al=[],ts2={},tcs={};
+var cp='home',cr=null,skw='',st=null,sss={},mdM='add',et=null,ilm={name:'auto',desc:'auto'};
+var ls=window.localStorage;
+
+// ===== 存储 =====
+function lSS(){var r=ls.getItem(SK);sss=r?JSON.parse(r):{};}
+function sSS(){ls.setItem(SK,JSON.stringify(sss));}
+function lDS(){var r=ls.getItem(DK);ds=r?JSON.parse(r):null;}
+function sDS(){ls.setItem(DK,JSON.stringify(ds));}
+function lPS(){var r=ls.getItem(PK);ps=r?JSON.parse(r):{};}
+function sPS(){ls.setItem(PK,JSON.stringify(ps));}
+function lCS(){var r=ls.getItem(CK);cs=r?JSON.parse(r):{};}
+function lAL(){var r=ls.getItem(AK);al=r?JSON.parse(r):[];}
+function lLK(){var s=ls.getItem(LK);if(s&&I[s])L=s;}
+function lTC(){var r=ls.getItem(TK);tcs=r?JSON.parse(r):{};}
+function sTC(){ls.setItem(TK,JSON.stringify(tcs));}
+function lTC2(){var r=ls.getItem(TK2);ts2=r?JSON.parse(r):{};}
+function sTC2(){ls.setItem(TK2,JSON.stringify(ts2));}
+function ed(){if(!ds||Object.keys(ds).length===0){ds=seed();sDS();}}
+function gDC(p){var d=ds[p];if(!d)return 0;var c=0;var ks=Object.keys(d.tp||{});for(var i=0;i<ks.length;i++)c+=d.tp[ks[i]].length;return c;}
+function gPC(p){return (PT[p]?PT[p].su:[]).reduce(function(s,x){return s+gDC(x);},0);}
+function gTD(){return AL.reduce(function(s,l){return s+gDC(l);},0);}
+function gTP(){var c=0;var ks=Object.keys(ps);for(var i=0;i<ks.length;i++){var sv2=ps[ks[i]];var ks2=Object.keys(sv2);for(var j=0;j<ks2.length;j++)c+=sv2[ks2[j]].length;}return c;}
+function gPH(did,sev){return ps[did]&&ps[did][sev]?ps[did][sev]:[];}
+function aPH(did,sev,b64){if(!ps[did])ps[did]={};if(!ps[did][sev])ps[did][sev]=[];ps[did][sev].push(b64);sPS();}
+function dPH(did,sev,idx){if(ps[did]&&ps[did][sev]){ps[did][sev].splice(idx,1);if(ps[did][sev].length===0)delete ps[did][sev];if(Object.keys(ps[did]).length===0)delete ps[did];sPS();}}
+function aA(msg,tp){al.unshift({m:msg,t:tp||'info',tm:new Date().toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})});if(al.length>50)al.length=50;ls.setItem(AK,JSON.stringify(al));}
+function st2(msg,er){var c=document.getElementById('tc');var d=document.createElement('div');d.className='to'+(er?' er':'');d.innerHTML='<i class="fas '+(er?'fa-exclamation-circle':'fa-check-circle')+'"></i> '+msg;c.appendChild(d);setTimeout(function(){d.remove();},2700);}
+function fD(pn,did){var data=ds[pn];if(!data)return null;var tks=Object.keys(data.tp||{});for(var i=0;i<tks.length;i++){var tn=tks[i];var it=data.tp[tn];for(var j=0;j<it.length;j++){if(it[j].id===did)return{d:it[j],tn:tn};}}return null;}
+function iC(did,sev){return tcs[did+'_'+sev]===true;}
+function tC(did,sev){tcs[did+'_'+sev]=!tcs[did+'_'+sev];sTC();rP();}
+function iTC2(tk){return ts2[tk]===true;}
+function tTC2(tk){ts2[tk]=!ts2[tk];sTC2();rP();}
+
+// ===== 侧栏 =====
+function rS(){
+var nav=document.getElementById('sn');if(!nav)return;
+var h='<div class="ngl" data-i18n="nav_main">'+t('nav_main')+'</div><button class="ni '+(cp=='home'?'ac':'')+'" data-pg="home"><i class="fas fa-home"></i> <span>'+t('nav_home')+'</span></button><div class="ngl" data-i18n="nav_process">'+t('nav_process')+'</div>';
+for(var pi=0;pi<PO.length;pi++){
+var parent=PO[pi],cfg=PT[parent],subs=cfg.su,isOpen=sss[parent]!==false,totalCount=gPC(parent);
+if(subs.length===1){
+var leaf=subs[0],types=ds[leaf]?ds[leaf].to||[]:[];
+h+='<button class="np '+(isOpen?'op':'')+'" data-parent="'+parent+'" data-pg="process" data-pr="'+leaf+'"><i class="fas '+cfg.ic+'" style="color:'+cfg.co+'"></i> '+t('proc_'+leaf)+'<span class="bd">'+totalCount+'</span><i class="fas fa-chevron-right ar"></i></button><div class="psn '+(isOpen?'op':'')+'" id="sn-'+parent+'">';
+h+='</div>';
+}else{
+h+='<button class="np '+(isOpen?'op':'')+'" data-parent="'+parent+'"><i class="fas '+cfg.ic+'" style="color:'+cfg.co+'"></i> '+t('proc_'+parent)+'<span class="bd2">'+totalCount+'</span><i class="fas fa-chevron-right ar"></i></button><div class="psn '+(isOpen?'op':'')+'" id="sn-'+parent+'">';
+for(var si=0;si<subs.length;si++){
+var sub=subs[si],stypes=ds[sub]?ds[sub].to||[]:[],subOpen=sss['sub_'+sub]!==false;
+h+='<button class="sp '+(subOpen?'op':'')+'" data-sub="'+sub+'" data-pg="process" data-pr="'+sub+'"><i class="fas fa-circle" style="font-size:.35rem;color:rgba(255,255,255,.3)"></i>'+t('sub_'+sub)+'<span class="bd">'+gDC(sub)+'</span><i class="fas fa-chevron-right ar2"></i></button><div class="tn '+(subOpen?'op':'')+'" id="tn-'+sub+'">';
+h+='</div>';}h+='</div>';}}
+h+='<div class="ngl" data-i18n="nav_tools">'+t('nav_tools')+'</div><button class="ni '+(cp=='settings'?'ac':'')+'" data-pg="settings"><i class="fas fa-cog"></i> '+t('nav_settings')+'</button>';
+nav.innerHTML=h;bSE();ai(nav);}
+function bSE(){
+var nav=document.getElementById('sn');
+nav.onclick=function(e){
+var tgt=e.target;
+var btn=tgt.closest('.np');if(btn){if(btn.dataset.pg&&btn.dataset.pr){e.preventDefault();nT(btn.dataset.pg,btn.dataset.pr);return;}e.preventDefault();e.stopPropagation();var p=btn.dataset.parent;sss[p]=!sss[p];sSS();btn.classList.toggle('op');var sn2=document.getElementById('sn-'+p);if(sn2)sn2.classList.toggle('op');return;}
+btn=tgt.closest('.sp');if(btn){if(btn.dataset.pg&&btn.dataset.pr){e.preventDefault();nT(btn.dataset.pg,btn.dataset.pr);return;}e.preventDefault();e.stopPropagation();var s2=btn.dataset.sub;sss['sub_'+s2]=!(sss['sub_'+s2]!==false);sSS();btn.classList.toggle('op');var tn3=document.getElementById('tn-'+s2);if(tn3)tn3.classList.toggle('op');return;}
+btn=tgt.closest('.ni, .ti');if(btn){e.preventDefault();var pg=btn.dataset.pg,pr=btn.dataset.pr;if(pg=='process'&&pr)nT('process',pr);else if(pg=='home')nT('home');else if(pg=='settings')nT('settings');return;}
+};}
+function nT(page,proc){cp=page;cr=proc||null;skw='';rS();rP();uB();cs();}
+function uB(){for(var i=0;i<AL.length;i++){var b=document.getElementById('bd-'+AL[i]);if(b)b.textContent=gDC(AL[i]);}}
+function uL(){var btns=document.querySelectorAll('.lang-btn');for(var i=0;i<btns.length;i++)btns[i].classList.toggle('active',btns[i].dataset.lang===L);}
+
+// ===== 主页 =====
+function rHP(){
+var icons={炼钢:"fa-fire",热轧:"fa-temperature-high",退洗:"fa-shower",冷轧:"fa-snowflake"},pC={炼钢:"#f97316",热轧:"#ef4444",退洗:"#06b6d4",冷轧:"#3b82f6"};
+var recent=al.slice(0,10);
+var aH=recent.length===0?'<div style="font-size:.74rem;color:var(--tm);padding:8px 0">'+t('no_activity')+'</div>':recent.map(function(a,i){return'<div class="aci"><span class="ad '+a.t+'"></span><span class="am">'+a.m+'</span><span class="at">'+a.tm+'</span><button class="bad" onclick="dAC('+i+')"><i class="fas fa-times"></i></button></div>';}).join('');
+var cards=PO.map(function(p){var total=gPC(p),subs=PT[p].su,sl=subs.length>1?subs.join(' / '):t('proc_'+subs[0]);return'<div class="qe" onclick="nT(\'process\',\''+subs[0]+'\')"><div class="qi"><i class="fas '+icons[p]+'" style="color:'+pC[p]+'"></i></div><div class="qt">'+t('proc_'+p)+'</div><div class="qs">'+sl+' · '+total+t('quick_unit')+'</div></div>';}).join('');
+if(!cs.items){cs.items=[{id:'c0',tx:"检查炼钢工序缺陷记录",dn:false},{id:'c1',tx:"核对热轧表面缺陷照片",dn:false},{id:'c2',tx:"更新退洗酸洗参数",dn:false},{id:'c3',tx:"冷轧边波数据归档",dn:false},{id:'c4',tx:"审核缺陷图谱手册完整性",dn:false}];ls.setItem(CK,JSON.stringify(cs));}
+var clH=(cs.items||[]).map(function(it){return'<div class="cli '+(it.dn?'done':'')+'"><input type="checkbox" '+(it.dn?'checked':'')+' onchange="tCL(\''+it.id+'\',this.checked)"><span class="clt">'+it.tx+'</span><button class="bcd" onclick="dCL(\''+it.id+'\')"><i class="fas fa-times"></i></button></div>';}).join('');
+return'<div class="hh"><h1><i class="fas fa-industry"></i> '+t('home_title')+'</h1><div class="hhd"><i class="fas fa-building"></i> '+t('home_dept')+'</div><div class="hqm">QM</div><div style="display:flex;gap:16px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1"><span style="background:rgba(255,255,255,.15);padding:6px 18px;border-radius:20px;font-size:.72rem;font-weight:500;letter-spacing:2px">公正</span><span style="background:rgba(255,255,255,.15);padding:6px 18px;border-radius:20px;font-size:.72rem;font-weight:500;letter-spacing:2px">科学</span><span style="background:rgba(255,255,255,.15);padding:6px 18px;border-radius:20px;font-size:.72rem;font-weight:500;letter-spacing:2px">严谨</span><span style="background:rgba(255,255,255,.15);padding:6px 18px;border-radius:20px;font-size:.72rem;font-weight:500;letter-spacing:2px">规范</span><span style="background:rgba(255,255,255,.15);padding:6px 18px;border-radius:20px;font-size:.72rem;font-weight:500;letter-spacing:2px">改善</span></div><div class="hs"><div class="hst"><div class="n">'+gTD()+'</div><div class="l">'+t('stat_defects')+'</div></div><div class="hst"><div class="n">4</div><div class="l">'+t('stat_processes')+'</div></div><div class="hst"><div class="n">3</div><div class="l">'+t('stat_severity')+'</div></div></div></div><div class="qg">'+cards+'</div><div class="hg"><div class="hc"><h3><i class="fas fa-clipboard-check"></i> '+t('checklist_title')+'</h3>'+clH+'<button class="bsm primary" style="margin-top:12px" onclick="aCL()"><i class="fas fa-plus"></i> '+t('add_checklist')+'</button></div><div class="hc"><h3><i class="fas fa-clock"></i> '+t('activity_title')+'</h3>'+aH+'</div></div>';}
+function tCL(id,chk){var it=(cs.items||[]).find(function(i){return i.id===id;});if(!it)return;it.dn=chk;ls.setItem(CK,JSON.stringify(cs));aA(chk?t('activity_checklist_toggle_on',it.tx):t('activity_checklist_toggle_off',it.tx),chk?'nw':'wn');rP();}
+function dCL(id){if(confirm(t('confirm_del_checklist'))){cs.items=(cs.items||[]).filter(function(i){return i.id!==id;});ls.setItem(CK,JSON.stringify(cs));aA(t('activity_checklist_del'),'wn');rP();}}
+function aCL(){var tx=prompt(t('new_checklist_prompt'));if(tx&&tx.trim()){cs.items=cs.items||[];cs.items.push({id:'c'+Date.now(),tx:tx.trim(),dn:false});ls.setItem(CK,JSON.stringify(cs));aA(t('activity_checklist_add',tx.trim()));rP();}}
+function dAC(idx){if(confirm(t('confirm_del_activity'))){al.splice(idx,1);ls.setItem(AK,JSON.stringify(al));rP();}}
+
+// ===== 工序页 =====
+function rPP(pn){
+var parentName=null;var pks=Object.keys(PT);for(var i=0;i<pks.length;i++){if(PT[pks[i]].su.indexOf(pn)>=0){parentName=pks[i];break;}}
+var data=ds[pn];
+var filtered=[],types=[];
+if(data){types=data.to||[];var all=[];for(var ti=0;ti<types.length;ti++){var tn=types[ti];var it=data.tp[tn]||[];for(var di=0;di<it.length;di++){it[di]._tn=tn;all.push(it[di]);}}var kw=skw.trim().toLowerCase();filtered=kw?all.filter(function(d){return d.id.toLowerCase().indexOf(kw)>=0||dn(d).toLowerCase().indexOf(kw)>=0||dd(d).toLowerCase().indexOf(kw)>=0||ttn(d._tn||'').toLowerCase().indexOf(kw)>=0;}):all;}
+var hasSub=PT[parentName]?PT[parentName].su.length>1:false;
+var bc=hasSub?'<span>'+t('proc_'+parentName)+'</span> <span class="sbd">'+t('sub_'+pn)+'</span> · '+filtered.length+' '+(L==='id'?'item':'个缺陷'):'<span>'+t('proc_'+pn)+'</span> · '+filtered.length+' '+(L==='id'?'item':'个缺陷');
+var pt=hasSub?t('proc_'+parentName)+' <span style="font-size:.9rem;font-weight:400;color:var(--ts);margin-left:6px;">'+t('sub_'+pn)+'</span>':t('proc_'+pn);
+var h='<div class="ph"><div><h1><i class="fas fa-industry"></i> '+pt+'</h1></div><div class="pha"><button class="be" onclick="ePDF()"><i class="fas fa-file-pdf"></i> '+t('export_pdf')+'</button><button class="ba" onclick="oAM(\''+pn+'\')"><i class="fas fa-plus"></i> '+t('add_defect_btn')+'</button></div></div><div class="bc">'+bc+'</div><div class="sr"><i class="fas fa-search"></i><input type="text" id="sI" placeholder="'+t('search_ph')+'" value="'+eH(skw)+'" autocomplete="off"><button class="scb '+(skw.trim()?'v':'')+'" id="sCB"><i class="fas fa-times-circle"></i></button></div><div id="cA">';
+if(filtered.length===0){
+h+='<div style="text-align:center;padding:50px;color:var(--tm)"><i class="fas fa-inbox" style="font-size:2rem;display:block;margin-bottom:10px"></i>'+t('no_match')+'</div>';
+}else{
+var grp={};for(var fi=0;fi<filtered.length;fi++){var d=filtered[fi];var gtn=ttn(d._tn||'');if(!grp[gtn])grp[gtn]=[];grp[gtn].push(d);}
+var gks=Object.keys(grp);
+for(var gk=0;gk<gks.length;gk++){var gtn2=gks[gk];var defs=grp[gtn2];var tk=pn+'_'+gtn2;var tCollapsed=iTC2(tk);
+h+='<div class="ct" onclick="tTC2(\''+tk+'\')"><i class="fas fa-tag"></i> '+gtn2+' <span class="cnt">('+defs.length+')</span><i class="fas fa-chevron-'+(tCollapsed?'right':'down')+' cv"></i></div>';
+if(!tCollapsed){h+='<div class="dl">';for(var di2=0;di2<defs.length;di2++){h+=rDC(defs[di2],pn);}h+='</div>';}
+}}
+h+='</div>';return h;}
+function rDC(def,pn){
+var did=def.id,tn=ttn(def._tn||''),sevH='';
+for(var si=0;si<SV.length;si++){
+var s=SV[si],key=s.k,sl=t(s.ik),collapsed=iC(did,key),photos=gPH(did,key);
+var pHtml='';
+if(photos.length===0){pHtml='<div class="pe"><i class="fas fa-images"></i> '+t('no_photo')+'</div>';}
+else{for(var pi=0;pi<photos.length;pi++){pHtml+='<div class="pi" onclick="oLb(\''+did+'\',\''+key+'\','+pi+')"><img src="'+photos[pi]+'" alt=""><button class="pd" onclick="event.stopPropagation();dPA(\''+did+'\',\''+key+'\','+pi+')"><i class="fas fa-times"></i></button></div>';}}
+sevH+='<div class="svb '+key+'"><div class="svbh" onclick="tC(\''+did+'\',\''+key+'\')"><span><i class="'+s.ic+'" style="color:'+s.co+'"></i> '+sl+' <span style="font-size:.62rem;opacity:.6">('+photos.length+')</span></span><i class="fas fa-chevron-'+(collapsed?'right':'down')+' cv2"></i></div><div class="svbb '+(collapsed?'co':'')+'"><div class="pg">'+pHtml+'</div><div class="ur"><button class="bu" onclick="tU(\''+did+'\',\''+key+'\')"><i class="fas fa-camera"></i> '+t('upload_photo',sl)+'</button><span style="font-size:.64rem;color:var(--tm)">'+t('support_multi')+'</span></div></div></div>';
+}
+return'<div class="dc" data-did="'+did+'"><div class="dch"><span class="dt">'+did+'</span><span class="dn">'+eH(dn(def))+'</span><span class="dtt">'+eH(tn)+'</span><div class="dca"><button class="bca" onclick="oEM(\''+eH(pn)+'\',\''+eH(def._tn||'')+'\',\''+did+'\')" title="'+(L==='id'?'Edit':'编辑')+'"><i class="fas fa-pen"></i></button><button class="bca dn" onclick="dDF(\''+eH(pn)+'\',\''+eH(def._tn||'')+'\',\''+did+'\')" title="'+(L==='id'?'Hapus':'删除')+'"><i class="fas fa-trash-alt"></i></button></div></div><div class="dd">'+eH(dd(def))+'</div><div class="svr">'+sevH+'</div></div>';}
+function ePDF(){aA(t('activity_export'),'in');st2(t('export_pdf'));window.print();}
+
+// ===== 设置 =====
+function rSP(){
+var sz=new Blob([ls.getItem(PK)||'',ls.getItem(DK)||'',ls.getItem(CK)||'',ls.getItem(AK)||'']).size;
+return'<div class="ph"><div><h1><i class="fas fa-cog"></i> '+t('settings_title')+'</h1><div class="bc">'+t('settings_sub')+'</div></div></div><div class="ss"><h3><i class="fas fa-database"></i> '+t('data_overview')+'</h3><div class="ssr"><span class="ssl">'+t('total_defects')+'</span><span class="ssv"><strong>'+gTD()+'</strong></span></div><div class="ssr"><span class="ssl">'+t('total_photos')+'</span><span class="ssv"><strong>'+gTP()+'</strong></span></div><div class="ssr"><span class="ssl">'+t('storage_usage')+'</span><span class="ssv">~'+(sz/1024/1024).toFixed(2)+' MB ('+(sz/1024).toFixed(1)+' KB)</span></div><div class="ssr"><span class="ssl">'+t('coverage')+'</span><span class="ssv">炼钢(板坯/方坯/圆坯) · 热轧(GCNS/GCDMR) · 退洗 · 冷轧(IRNC/YWI)</span></div><div class="ssr"><span class="ssl">'+t('storage_loc')+'</span><span class="ssv">'+t('storage_loc_val')+'</span></div></div><div class="ss"><h3><i class="fas fa-tools"></i> '+t('data_maintain')+'</h3><div class="ssr"><span class="ssl">'+t('clear_photos')+'</span><button class="bsm danger" onclick="cAP()"><i class="fas fa-trash-alt"></i> '+t('clear_photos_btn')+'</button></div><div class="ssr"><span class="ssl">'+t('clear_custom')+'</span><button class="bsm danger" onclick="cAD()"><i class="fas fa-eraser"></i> '+t('clear_custom_btn')+'</button></div><div class="ssr"><span class="ssl">'+t('clear_activity')+'</span><button class="bsm danger" onclick="cAA()"><i class="fas fa-broom"></i> '+t('clear_activity_btn')+'</button></div><div class="ssr"><span class="ssl">'+t('factory_reset')+'</span><button class="bsm danger" onclick="fR()"><i class="fas fa-skull"></i> '+t('factory_reset_btn')+'</button></div></div><div class="ss"><h3><i class="fas fa-info-circle"></i> '+t('about')+'</h3><div class="ssr"><span class="ssl">'+t('app_name')+'</span><span class="ssv">'+t('brand')+'</span></div><div class="ssr"><span class="ssl">'+t('indo_name')+'</span><span class="ssv">Panduan Atlas Cacat</span></div><div class="ssr"><span class="ssl">'+t('dept')+'</span><span class="ssv">'+t('home_dept')+'</span></div><div class="ssr"><span class="ssl">'+t('version')+'</span><span class="ssv">v4.0</span></div><div class="ssr"><span class="ssl">'+t('tech')+'</span><span class="ssv">'+t('tech_val')+'</span></div></div>';}
+function cAP(){if(confirm(t('confirm_clear_photos'))){ps={};sPS();aA(t('activity_all_photos'),'wn');st2(t('all_photos_cleared'));rP();}}
+function cAD(){if(confirm(t('confirm_clear_defects'))){ds=seed();sDS();aA(t('activity_all_defects'),'wn');st2(t('all_defects_cleared'));rS();rP();}}
+function cAA(){if(confirm(t('confirm_clear_activity'))){al=[];cs={};ls.setItem(AK,JSON.stringify(al));ls.setItem(CK,JSON.stringify(cs));st2(t('activity_cleared'));rP();}}
+function fR(){if(confirm(t('confirm_factory_reset'))){ps={};ds=seed();al=[];cs={};sPS();sDS();ls.setItem(AK,JSON.stringify(al));ls.setItem(CK,JSON.stringify(cs));aA(t('activity_reset'),'wn');st2(t('factory_reset_done'));rS();rP();}}
+
+// ===== 搜索 =====
+function bSE2(){
+var inp=document.getElementById('sI'),clr=document.getElementById('sCB'),area=document.getElementById('cA');
+if(!inp||!area)return;if(inp._b)return;inp._b=true;
+var fn=function(){
+skw=inp.value;var kw=skw.trim().toLowerCase();if(clr)clr.classList.toggle('v',kw!=='');
+var data=ds[cr];if(!data){area.innerHTML='';return;}
+var types=data.to||[];var all=[];for(var ti=0;ti<types.length;ti++){var tn=types[ti];var it=data.tp[tn]||[];for(var di=0;di<it.length;di++){it[di]._tn=tn;all.push(it[di]);}}
+var filtered=kw?all.filter(function(d){return d.id.toLowerCase().indexOf(kw)>=0||dn(d).toLowerCase().indexOf(kw)>=0||dd(d).toLowerCase().indexOf(kw)>=0||ttn(d._tn||'').toLowerCase().indexOf(kw)>=0;}):all;
+var parentName=null;var pks=Object.keys(PT);for(var i=0;i<pks.length;i++){if(PT[pks[i]].su.indexOf(cr)>=0){parentName=pks[i];break;}}
+var hasSub=parentName?PT[parentName].su.length>1:false;
+var h='';if(filtered.length===0){h='<div style="text-align:center;padding:50px;color:var(--tm)"><i class="fas fa-inbox" style="font-size:2rem;display:block;margin-bottom:10px"></i>'+t('no_match')+'</div>';}
+else{var grp={};for(var fi=0;fi<filtered.length;fi++){var d=filtered[fi];var gtn=ttn(d._tn||'');if(!grp[gtn])grp[gtn]=[];grp[gtn].push(d);}var gks=Object.keys(grp);for(var gk=0;gk<gks.length;gk++){var gtn2=gks[gk];var defs=grp[gtn2];var tk=cr+'_'+gtn2;var tCollapsed=iTC2(tk);h+='<div class="ct" onclick="tTC2(\''+tk+'\')"><i class="fas fa-tag"></i> '+gtn2+' <span class="cnt">('+defs.length+')</span><i class="fas fa-chevron-'+(tCollapsed?'right':'down')+' cv"></i></div>';if(!tCollapsed){h+='<div class="dl">';for(var di2=0;di2<defs.length;di2++){h+=rDC(defs[di2],cr);}h+='</div>';}}}
+area.innerHTML=h;
+var bc=document.querySelector('.bc');if(bc)bc.innerHTML=hasSub?'<span>'+t('proc_'+parentName)+'</span> <span class="sbd">'+t('sub_'+cr)+'</span> · '+filtered.length+' '+(L==='id'?'item':'个缺陷'):'<span>'+t('proc_'+cr)+'</span> · '+filtered.length+' '+(L==='id'?'item':'个缺陷');
+};
+inp.addEventListener('input',fn);
+if(clr)clr.addEventListener('click',function(){inp.value='';skw='';fn();inp.focus();});
+}
+
+// ===== 上传/图库 =====
+function tU(did,sev){var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.capture='environment';inp.multiple=true;inp.onchange=function(e){var files=Array.from(e.target.files);if(files.length===0)return;var ld=0;var sv2=SV.find(function(s){return s.k===sev;});files.forEach(function(file){var r=new FileReader();r.onload=function(ev){aPH(did,sev,ev.target.result);ld++;if(ld===files.length){st2(t('photo_uploaded',files.length));aA(t('activity_photo_add',files.length,t(sv2.ik),did),'nw');rP();}};r.readAsDataURL(file);});};inp.click();}
+function oLb(did,sev,idx){st={did:did,sev:sev,idx:idx};var photos=gPH(did,sev);document.getElementById('lbi').src=photos[idx];document.getElementById('lbx').style.display='flex';}
+function clb(){document.getElementById('lbx').style.display='none';}
+function dlb(){if(st){dPA(st.did,st.sev,st.idx);clb();}}
+function dPA(did,sev,idx){if(confirm(t('confirm_del_photo'))){dPH(did,sev,idx);st2(t('photo_deleted'));aA(t('activity_photo_del',did),'wn');rP();}}
+function dDF(pn,tn,did){if(confirm(t('confirm_del_defect',did))){var idx=ds[pn].tp[tn].findIndex(function(d){return d.id===did;});if(idx>=0)ds[pn].tp[tn].splice(idx,1);if(ds[pn].tp[tn].length===0)delete ds[pn].tp[tn];if(Object.keys(ds[pn].tp).length===0)delete ds[pn];sDS();if(ps[did]){delete ps[did];sPS();}aA(t('activity_defect_del',did),'wn');st2(t('defect_deleted',did));rS();rP();}}
+
+// ===== Modal =====
+function gEL(f){return(ilm[f]||'auto')==='auto'?L:ilm[f];}
+function gTL(f){return gEL(f)==='zh'?'id':'zh';}
+function tL(f){if(ilm[f]==='auto')ilm[f]=L==='zh'?'id':'zh';else if(ilm[f]==='zh')ilm[f]='id';else ilm[f]='zh';rML();}
+function rML(){var nl=gEL('name');document.getElementById('mNL').innerHTML=(nl==='zh'?'🇨🇳':'🇮🇩')+' '+t('add_name');document.getElementById('mNm').placeholder=nl==='zh'?'例: 夹渣':'Contoh: Inklusi Terak';var dl=gEL('desc');document.getElementById('mDL').innerHTML=(dl==='zh'?'🇨🇳':'🇮🇩')+' '+t('add_desc');document.getElementById('mDs').placeholder=dl==='zh'?'描述缺陷特征、成因、影响...':'Deskripsikan karakteristik, penyebab...';}
+function aT(f){var el=f==='name'?document.getElementById('mNm'):document.getElementById('mDs'),hint=f==='name'?document.getElementById('hN'):document.getElementById('hD'),tx=el.value.trim();if(!tx){hint.textContent='';return;}var sl=gEL(f),tl2=gTL(f);var r='';if(sl==='zh'&&tl2==='id')r=tZI(tx);else if(sl==='id'&&tl2==='zh')r=tIZ(tx);if(r&&r!==tx){el.setAttribute('data-t',r);hint.textContent=t('translate_ok');hint.style.color='var(--s)';}else{hint.textContent='';}}
+function rBL(f){var el=f==='name'?document.getElementById('mNm'):document.getElementById('mDs'),val=el.value.trim(),tr=el.getAttribute('data-t')||'',sl=gEL(f),tl2=gTL(f);var r={};r[sl]=val;r[tl2]=tr||(sl==='zh'?tZI(val):tIZ(val));return r;}
+
+function oEM(pn,tn,did){var res=fD(pn,did);if(!res)return;var def=res.d;mdM='edit';et={p:pn,tn:tn,did:did,otn:tn};ilm={name:'auto',desc:'auto'};document.getElementById('moT').innerHTML='<i class="fas fa-pen"></i> '+t('edit_title');document.getElementById('mCf').textContent=t('confirm_edit');var el=document.getElementById('mPr');el.innerHTML='';for(var i=0;i<AL.length;i++){var l=AL[i];el.innerHTML+='<option value="'+l+'"'+(l===pn?' selected':'')+'>'+(t('sub_'+l)||t('proc_'+l))+'</option>';}var st3=document.getElementById('mTy'),types=ds[pn]?ds[pn].to||[]:[];st3.innerHTML='';for(var i2=0;i2<types.length;i2++){var t2=types[i2];st3.innerHTML+='<option value="'+eH(t2)+'"'+(t2===tn?' selected':'')+'>'+ttn(t2)+'</option>';}if(types.indexOf(tn)<0){var o=document.createElement('option');o.value=tn;o.textContent=ttn(tn);o.selected=true;st3.appendChild(o);}document.getElementById('mId').value=did;document.getElementById('mNm').value=def.name[L]||def.name.zh||'';document.getElementById('mNm').removeAttribute('data-t');document.getElementById('mDs').value=def.desc[L]||def.desc.zh||'';document.getElementById('mDs').removeAttribute('data-t');rML();document.getElementById('hN').textContent='';document.getElementById('hD').textContent='';document.getElementById('mEr').style.display='none';document.getElementById('mo').classList.add('op');setTimeout(function(){document.getElementById('mId').focus();},100);}
+function oAM(pn){mdM='add';et=null;ilm={name:'auto',desc:'auto'};document.getElementById('moT').innerHTML='<i class="fas fa-plus-circle"></i> '+t('add_title');document.getElementById('mCf').textContent=t('confirm_add');var el=document.getElementById('mPr');el.innerHTML='';for(var i=0;i<AL.length;i++){var l=AL[i];el.innerHTML+='<option value="'+l+'"'+(l===pn?' selected':'')+'>'+(t('sub_'+l)||t('proc_'+l))+'</option>';}el.value=pn;var sel=document.getElementById('mTy'),types=ds[pn]?ds[pn].to||[]:[];sel.innerHTML='';if(types.length>0){for(var i2=0;i2<types.length;i2++){var t2=types[i2];sel.innerHTML+='<option value="'+eH(t2)+'">'+ttn(t2)+'</option>';}}else{sel.innerHTML='<option value="表面缺陷">'+t('type_surface')+'</option><option value="板型缺陷">'+t('type_shape')+'</option>';}document.getElementById('mId').value='';document.getElementById('mNm').value='';document.getElementById('mDs').value='';document.getElementById('mNm').removeAttribute('data-t');document.getElementById('mDs').removeAttribute('data-t');rML();document.getElementById('hN').textContent='';document.getElementById('hD').textContent='';document.getElementById('mEr').style.display='none';document.getElementById('mo').classList.add('op');setTimeout(function(){document.getElementById('mId').focus();},100);}
+function cM(){document.getElementById('mo').classList.remove('op');mdM='add';et=null;}
+function pT(){var raw=prompt(t('new_type_prompt'));if(raw&&raw.trim()){var p=raw.split('/'),val=raw.trim(),sel=document.getElementById('mTy');var opt=document.createElement('option');opt.value=val;opt.textContent=p.length>1?(L==='id'?p[1].trim():p[0].trim()):val;opt.selected=true;sel.appendChild(opt);}}
+
+function sM(){
+var pn=document.getElementById('mPr').value,tn=document.getElementById('mTy').value,idV=document.getElementById('mId').value.trim();
+var nb=rBL('name'),db=rBL('desc'),erEl=document.getElementById('mEr');
+if(!idV){erEl.textContent=t('validate_id');erEl.style.display='block';return;}
+if(!nb.zh&&!nb.id){erEl.textContent=t('validate_name');erEl.style.display='block';return;}
+if(!db.zh&&!db.id){erEl.textContent=t('validate_desc');erEl.style.display='block';return;}
+if(!tn){erEl.textContent=t('validate_type');erEl.style.display='block';return;}
+if(!nb.zh)nb.zh=tIZ(nb.id)||nb.id;if(!nb.id)nb.id=tZI(nb.zh)||nb.zh;
+if(!db.zh)db.zh=tIZ(db.id)||db.id;if(!db.id)db.id=tZI(db.zh)||db.zh;
+if(mdM==='edit'&&et){
+var e=et;
+var tks=Object.keys(ds[pn]?ds[pn].tp||{}:{});
+for(var ki=0;ki<tks.length;ki++){var items=ds[pn].tp[tks[ki]];for(var di=0;di<items.length;di++){if(items[di].id.toUpperCase()===idV.toUpperCase()&&items[di].id!==e.did){erEl.textContent=t('id_exists',idV.toUpperCase());erEl.style.display='block';return;}}}
+var oldP=e.p,oldT=e.otn;
+if(ds[oldP]&&ds[oldP].tp[oldT]){
+var idx2=ds[oldP].tp[oldT].findIndex(function(d){return d.id===e.did;});
+if(idx2>=0){
+var rm=ds[oldP].tp[oldT].splice(idx2,1)[0];
+rm.id=idV;rm.name={zh:nb.zh||'',id:nb.id||''};rm.desc={zh:db.zh||'',id:db.id||''};
+if(e.did!==idV&&ps[e.did]){ps[idV]=ps[e.did];delete ps[e.did];sPS();}
+if(!ds[pn])ds[pn]={tp:{},to:[]};
+if(!ds[pn].tp[tn]){ds[pn].tp[tn]=[];if(ds[pn].to.indexOf(tn)<0)ds[pn].to.push(tn);}
+ds[pn].tp[tn].push(rm);
+if(ds[oldP].tp[oldT].length===0)delete ds[oldP].tp[oldT];
+if(Object.keys(ds[oldP].tp).length===0)delete ds[oldP];
+}}sDS();cM();aA(t('activity_defect_edit',idV),'nw');st2(t('defect_updated',idV));rS();rP();return;}
+var tks2=Object.keys(ds[pn]?ds[pn].tp||{}:{});
+for(var ki2=0;ki2<tks2.length;ki2++){var items2=ds[pn].tp[tks2[ki2]];for(var di2=0;di2<items2.length;di2++){if(items2[di2].id.toUpperCase()===idV.toUpperCase()){erEl.textContent=t('id_exists',idV.toUpperCase());erEl.style.display='block';return;}}}
+if(!ds[pn])ds[pn]={tp:{},to:[]};
+if(!ds[pn].tp[tn]){ds[pn].tp[tn]=[];if(ds[pn].to.indexOf(tn)<0)ds[pn].to.push(tn);}
+ds[pn].tp[tn].push({id:idV,name:{zh:nb.zh||'',id:nb.id||''},desc:{zh:db.zh||'',id:db.id||''}});
+sDS();cM();aA(t('activity_defect_add',idV+' '+nb.zh,pn+'·'+tn),'nw');st2(t('defect_added',idV));cr=pn;rS();rP();}
+
+function eH(s){if(!s)return'';var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+function rP(){var m=document.getElementById('m');if(cp==='home')m.innerHTML=rHP();else if(cp==='process'&&cr){m.innerHTML=rPP(cr);bSE2();}else if(cp==='settings')m.innerHTML=rSP();else m.innerHTML=rHP();ai(m);ai(document.getElementById('s'));uL();document.title=t('brand');}
+
+function init(){
+lLK();uL();lSS();lDS();ed();lPS();lCS();lAL();lTC();lTC2();
+document.getElementById('bh').addEventListener('click',function(){nT('home');});
+document.getElementById('mmb').addEventListener('click',ts);
+document.getElementById('so').addEventListener('click',cs);
+var lbx=document.getElementById('lbx');
+document.getElementById('lbxd2').addEventListener('click',dlb);
+document.getElementById('mo').addEventListener('click',function(e){if(e.target===document.getElementById('mo'))cM();});
+rS();uB();if(al.length===0)aA(t('activity_first'),'in');
+rP();ai(document);
+}
+init();
+</script>
+</body>
+</html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
